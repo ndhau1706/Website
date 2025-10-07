@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Happy Birthday Bui Ngoc Anh</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+        <style>
+            /* font */
+            body {
+                font-family: 'Open Sans', sans-serif;
+                overflow: hidden;
+            }
+
+            /* color background animnation */
+            .gradient-background {
+                background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+                background-size: 400% 400%;
+                animation: gradientBG 15s ease infinite;
+            }
+
+            @keyframes gradientBG {
+                0% {
+                    background-position: 0% 50%;
+                }
+                50% {
+                    background-position: 100% 50%;
+                }
+                100% {
+                    background-position: 0% 50%;
+                }
+            }
+            
+            /* START SCREEN */
+            #start-screen {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                z-index: 9999;
+                color: white;
+                text-align: center;
+                transition: opacity 1s ease-out;
+            }
+            
+            @keyframes fade-down {
+                0% {
+                    opacity: 0;
+                    transform: translateY(-50px);
+                }
+                100% {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            @keyframes fade-in {
+                0% {
+                    opacity: 0;
+                }
+                100% {
+                    opacity: 1;
+                }
+            }
+
+            #start-screen h2 {
+                font-family: 'Dancing Script', cursive;
+                font-size: 4em;
+                text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+                animation: fade-down 1.5s ease-out forwards;
+            }
+            
+            #start-button {
+                font-family: 'Roboto', sans-serif;
+                font-size: 1.5em;
+                padding: 15px 35px;
+                margin-top: 30px;
+                border: 2px solid white;
+                background-color: transparent;
+                color: white;
+                border-radius: 50px;
+                cursor: pointer;
+                transition: background-color 0.3s, transform 0.3s;
+                text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+                opacity: 0;
+                animation: fade-in 1.5s ease-in forwards;
+                animation-delay: 1.5s;
+            }
+            
+            #start-button:hover {
+                background-color: rgba(255, 255, 255, 0.2);
+                transform: scale(1.05);
+            }
+
+            /* Card */
+            body {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                margin: 0;
+            }
+
+            .card {
+                width: 70vw;
+                height: 70vh;
+                background-color: rgba(255, 192, 203, 0.6);
+                border-radius: 15px;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+                backdrop-filter: blur(5px);
+                position: relative;
+                overflow: hidden;
+                opacity: 0;
+                transition: opacity 2s ease-in; 
+                pointer-events: none;
+            }
+
+            /* Heart */
+            .heart {
+                position: absolute;
+                width: 20px;
+                height: 20px;
+                background-color: red;
+                transform: rotate(-45deg);
+                animation: fly 5s linear forwards;
+            }
+
+            .heart::before,
+            .heart::after {
+                content: '';
+                position: absolute;
+                width: 20px;
+                height: 20px;
+                background-color: red;
+                border-radius: 50%;
+            }
+
+            .heart::before {
+                top: -10px;
+                left: 0;
+            }
+
+            .heart::after {
+                top: 0;
+                left: 10px;
+            }
+
+            @keyframes fly {
+                0% {
+                    transform: scale(0) rotate(-45deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: scale(1.5) translateY(-100vh) rotate(-45deg);
+                    opacity: 0;
+                }
+            }
+
+            /* Heart burst */
+            @keyframes burst {
+                0% {
+                    transform: scale(0) translate(0, 0);
+                    opacity: 1;
+                }
+                100% {
+                    transform: scale(1.5) translate(var(--dx), var(--dy));
+                    opacity: 0;
+                }
+            }
+
+            .heart-burst {
+                position: absolute;
+                width: 20px;
+                height: 20px;
+                background-color: red;
+                transform: rotate(-45deg);
+                transform-origin: center;
+                animation: burst 1.2s ease-out forwards;
+            }
+
+            .heart-burst::before,
+            .heart-burst::after {
+                content: '';
+                position: absolute;
+                width: 20px;
+                height: 20px;
+                background-color: red;
+                border-radius: 50%;
+            }
+
+            .heart-burst::before {
+                top: -10px;
+                left: 0;
+            }
+
+            .heart-burst::after {
+                top: 0;
+                left: 10px;
+            }
+
+
+            /* Balloons */
+            .balloon-wrapper {
+                position: absolute;
+                width: 200px;
+                height: 170px;
+            }
+
+            .balloon {
+                width: 100%;
+                height: 100%;
+                background-image: url('picture/balloon.png');
+                background-size: contain;
+                background-repeat: no-repeat;
+            }
+            .start-animations .balloon {
+                animation: sway 2s ease-in-out infinite alternate;
+            }
+
+            @keyframes sway {
+                from { transform: rotate(-5deg) translateX(-4px); }
+                to { transform: rotate(5deg) translateX(4px); }
+            }
+
+            .balloon-wrapper-1 {
+                bottom: 20px;
+                right: 20px;
+            }
+            .start-animations .balloon-wrapper-1 {
+                animation: flyBalloon1 10s ease-in-out forwards;
+            }
+
+            .balloon-wrapper-2 {
+                bottom: 20px;
+                left: 20px;
+            }
+            .start-animations .balloon-wrapper-2 {
+                animation: flyBalloon2 10s ease-in-out forwards;
+            }
+            
+
+            @keyframes flyBalloon1 {
+                0% { transform: translate(0, 0); }
+                100% { transform: translate(calc(-70vw + 200px + 30px), calc(-70vh + 170px + 30px)); }
+            }
+
+            @keyframes flyBalloon2 {
+                0% { transform: translate(0, 0); }
+                100% { transform: translate(calc(70vw - 200px - 30px), calc(-70vh + 170px + 30px)); }
+            }
+
+            /* Banner */
+            .banner {
+                position: absolute;
+                width : 100%;
+                height: 100%;
+                left : 15vw;
+                bottom : 30vh;
+                background-image: url(picture/banner.png);
+                background-size: contain;
+                background-repeat: no-repeat;
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            .start-animations .banner {
+                animation: fadedown 2s ease forwards;
+                animation-delay: 3s;
+            }
+
+            @keyframes fadedown {
+                0% {
+                    opacity: 0;
+                    transform: translateY(-40px);
+                }
+                100% {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            /* Clouds */
+            .cloud1, .cloud2 {
+                position: absolute;
+                width: 367px;
+                height: 240px;
+                background-size: contain;
+                background-repeat: no-repeat;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+                text-align: center;
+                opacity: 0;
+            }
+            .start-animations .cloud1, .start-animations .cloud2 {
+                animation: fadeInCloud 2s ease forwards;
+                animation-delay: 4s;
+            }
+
+            .cloud1 span, .cloud2 span {
+                color: #ff4da6;
+                font-weight: 800;
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+                font-family: 'Roboto', sans-serif;
+            }
+
+            .cloud1 {
+                right: 10%;
+                top: 9%;
+                background-image: url('picture/cloud1.png');
+            }
+            .start-animations .cloud1 {
+                animation: fadeInCloud 2s ease forwards, moveCloud1 15s linear infinite;
+                animation-delay: 4s, 4s;
+            }
+
+            .cloud1 span {
+                font-size: 20px;
+            }
+
+            .cloud2 {
+                left: 10%;
+                top: 12%;
+                background-image: url('picture/cloud2.png');
+            }
+            .start-animations .cloud2 {
+                 animation: fadeInCloud 2s ease forwards, moveCloud2 20s linear infinite;
+                 animation-delay: 4s, 4s;
+            }
+
+            .cloud2 span {
+                font-size: 18px;
+                padding: 0 10px;
+                line-height: 1.2;
+                white-space: pre-line;
+            }
+
+            @keyframes fadeInCloud {
+                0% { opacity: 0; }
+                100% { opacity: 1; }
+            }
+
+            @keyframes moveCloud1 {
+                0% { opacity: 0; transform: translateX(0); }
+                10% { opacity: 1; }
+                90% { opacity: 1; }
+                100% { transform: translateX(calc(-70vw - 300px)); opacity: 0; }
+            }
+
+            @keyframes moveCloud2 {
+                0% { opacity: 0; transform: translateX(0); }
+                10% { opacity: 1; }
+                90% { opacity: 1; }
+                100% { transform: translateX(calc(70vw + 300px)); opacity: 0; }
+            }
+
+            /* Firewall */
+            .firewall-left, .firewall-right {
+                position: absolute;
+                width: 250px;
+                height: 250px;
+                background-size: contain;
+                background-repeat: no-repeat;
+                bottom: -40px;
+                opacity: 0;
+                z-index: 5;
+            }
+            .start-animations .firewall-left, .start-animations .firewall-right {
+                animation: zoomAndRotate 2s ease-out forwards;
+                animation-delay: 5s;
+            }
+
+            .firewall-left {
+                background-image: url('picture/firewall-left.png');
+                left: -40px;
+                transform-origin: bottom left;
+            }
+
+            .firewall-right {
+                background-image: url('picture/firewall-right.png');
+                right: -50px;
+                transform-origin: bottom right;
+            }
+
+            @keyframes zoomAndRotate {
+                from {
+                    transform: scale(0) rotate(0deg);
+                    opacity: 0;
+                }
+                to {
+                    transform: scale(1) rotate(360deg);
+                    opacity: 1;
+                }
+            }
+
+            .firework-particle {
+                position: fixed;
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                opacity: 1;
+                animation: fireworkBurst 1.2s ease-out forwards;
+                z-index: 10;
+            }
+
+            @keyframes fireworkBurst {
+                from {
+                    transform: scale(1);
+                    opacity: 1;
+                }
+                to {
+                    transform: scale(0) translate(var(--dx), var(--dy));
+                    opacity: 0;
+                }
+            }
+
+            /* Gift */
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+
+            .gift1 {
+                position: absolute;
+                width: 150px;
+                height: 150px;
+                background-image: url('picture/gift.png');
+                background-size: contain;
+                background-repeat: no-repeat;
+                bottom: 20px;
+                left: 17%;
+                transform: translateX(-50%);
+                opacity: 0;
+            }
+            .start-animations .gift1 {
+                animation: bounce 2s ease-in-out infinite, fadeIn 1s ease forwards;
+                animation-delay: 4s;
+            }
+
+            .gift2 {
+                position: absolute;
+                width: 150px;
+                height: 150px;
+                background-image: url('picture/gift.png');
+                background-size: contain;
+                background-repeat: no-repeat;
+                bottom: 20px;
+                left: 83%;
+                transform: translateX(-50%);
+                opacity: 0;
+            }
+            .start-animations .gift2 {
+                animation: bounce 2s ease-in-out infinite, fadeIn 1s ease forwards;
+                animation-delay: 4s;
+            }
+
+            .gift3 {
+                position: absolute;
+                width: 100px;
+                height: 100px;
+                background-image: url('picture/gift.png');
+                background-size: contain;
+                background-repeat: no-repeat;
+                bottom: 300px;
+                left: 3%;
+                transform: translateX(-50%);
+                opacity: 0;
+            }
+            .start-animations .gift3 {
+                animation: smoothSway 1s ease-in-out infinite, fadeIn 1s ease forwards;
+                animation-delay: 4s;
+            }
+
+            .gift4 {
+                position: absolute;
+                width: 100px;
+                height: 100px;
+                background-image: url('picture/gift.png');
+                background-size: contain;
+                background-repeat: no-repeat;
+                bottom: 300px;
+                left: 90%;
+                transform: translateX(-50%);
+                opacity: 0;
+            }
+            .start-animations .gift4 {
+                animation: smoothSway 1s ease-in-out infinite, fadeIn 1s ease forwards;
+                animation-delay: 4s;
+            }
+
+            .gift5, .gift6 {
+                position: absolute;
+                width: 60px;
+                height: 60px;
+                background-image: url('picture/gift.png');
+                background-size: contain;
+                background-repeat: no-repeat;
+                will-change: transform, left, top;
+                z-index: 8;
+                pointer-events: none;
+                opacity: 0;
+            }
+            .start-animations .gift5, .start-animations .gift6 {
+                animation: fadeIn 1s ease forwards;
+                animation-delay: 5s;
+            }
+
+            @keyframes bounce {
+                0%, 100% { transform: translateX(-50%) translateY(0); }
+                50% { transform: translateX(-50%) translateY(-20px); }
+            }
+
+            @keyframes smoothSway {
+                0% {
+                    transform: rotate(0deg) translateX(0);
+                }
+                25% {
+                    transform: rotate(-5deg) translateX(-6px);
+                }
+                50% {
+                    transform: rotate(0deg) translateX(0);
+                }
+                75% {
+                    transform: rotate(5deg) translateX(6px);
+                }
+                100% {
+                    transform: rotate(0deg) translateX(0);
+                }
+            }
+
+            /* birthday cake */
+            .cake {
+                position: absolute;
+                width: 400px;
+                height: 600px;
+                background-image: url('picture/birthday-cake.png');
+                background-size: contain;
+                background-repeat: no-repeat;
+                background-position: center bottom;
+                bottom: -120px;
+                left: 50%;
+                transform: translateX(-50%);
+                opacity: 0;
+            }
+            .start-animations .cake {
+                animation: fadeUp 3s ease forwards, gentleShake 3s ease-in-out infinite;
+                animation-delay: 4s, 5s;
+            }
+
+            @keyframes fadeUp {
+                from {
+                    opacity: 0;
+                    transform: translateX(-50%) translateY(50px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(-50%) translateY(0);
+                }
+            }
+
+            @keyframes gentleShake {
+                0% {
+                    transform: translateX(-50%) translateY(0) rotate(0deg);
+                }
+
+                8.3% {
+                    transform: translateX(-50%) translateY(0) rotate(-3deg);
+                }
+
+                25% {
+                    transform: translateX(-50%) translateY(0) rotate(3deg);
+                }
+
+                33.3%, 100% {
+                    transform: translateX(-50%) translateY(0) rotate(0deg);
+                }
+            }
+
+            /* Candles */
+            .candle {
+                position: absolute;
+                width: 80px;
+                height: 80px;
+                background-size: contain;
+                background-repeat: no-repeat;
+                opacity: 0;
+                transform-origin: bottom center;
+            }
+
+            .candle1 {
+                background-image: url('picture/number1.png');
+                top: 80px;
+                left: 140px;
+            }
+            .start-animations .candle1 {
+                animation: slideDown 1s ease-out forwards, gentleShakeCandle 3s ease-in-out infinite;
+                animation-delay: 5s, 9s;
+            }
+
+            .candle2 {
+                background-image: url('picture/number8.png');
+                top: 80px;
+                left: 170px;
+            }
+            .start-animations .candle2 {
+                animation: slideDown 1s ease-out forwards, gentleShakeCandle 3s ease-in-out infinite;
+                animation-delay: 5.5s, 9s;
+            }
+
+            @keyframes slideDown {
+                from {
+                    opacity: 0;
+                    transform: translateY(-80px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            @keyframes gentleShakeCandle {
+                0%, 33.3%, 100% {
+                    transform: rotate(0deg);
+                }
+                8.3% {
+                    transform: rotate(-3deg);
+                }
+                25% {
+                    transform: rotate(3deg);
+                }
+            }
+
+            /* Mail icon */
+            .mail-icon {
+                position: absolute;
+                width: 70px;
+                height: 70px;
+                background-image: url('picture/mail-icon.png');
+                background-size: contain;
+                background-repeat: no-repeat;
+                bottom: 450px;
+                left: 675px;
+                cursor: pointer;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+                z-index: 10;
+            }
+            .start-animations .mail-icon {
+                animation: fadeIn 1s ease forwards, mailAnimation 2s ease-in-out infinite;
+                animation-delay: 10s;
+            }
+            .mail-icon:hover {
+                opacity: 1;
+            }
+
+            @keyframes mailAnimation {
+                0%, 100% {
+                    transform: translateY(0) rotate(0deg);
+                }
+                10%, 30%, 60%, 80% {
+                    transform: translateY(0) rotate(-4deg);
+                }
+                20%, 40%, 70%, 90% {
+                    transform: translateY(0) rotate(4deg);
+                }
+                50% {
+                    transform: translateY(-15px) rotate(0deg);
+                }
+            }
+
+            /* Message */
+            .modal {
+                display: none; 
+                position: fixed; 
+                z-index: 1000;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                overflow: auto;
+                background-color: rgba(0,0,0,0.6);
+                animation: fadeInModal 0.5s;
+            }
+
+            @keyframes fadeInModal {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+
+            .modal-content {
+                background-color: #fef5e8;
+                margin: 10vh auto;
+                padding: 30px 40px;
+                border: 12px solid #ff85a2;
+                border-radius: 15px;
+                width: 80%;
+                max-width: 650px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+                position: relative;
+                background-image: linear-gradient(to bottom, transparent 39px, #e0d9c9 1px);
+                background-size: 100% 40px;
+                font-family: 'Open Sans', sans-serif;
+                animation: slideInModal 0.6s ease-out;
+                padding-top: 25px;
+                padding-bottom: 25px;
+            }
+
+            @keyframes slideInModal {
+                from { transform: translateY(-100px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+
+            .close-button {
+                color: #aaa;
+                position: absolute;
+                top: 5px;
+                right: 15px;
+                font-size: 35px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+            .close-button:hover,
+            .close-button:focus {
+                color: black;
+                text-decoration: none;
+                cursor: pointer;
+            }
+            
+            #diary-text {
+                color: #333;
+                font-size: 21px;
+                line-height: 40px;
+                white-space: pre-wrap;
+                font-weight: 500;
+                font-family: 'Dancing Script', 'Brush Script MT', cursive;
+            }
+
+            .greeting-line {
+                font-family: 'Dancing Script', 'Brush Script MT', cursive;
+                color: #e91e63;
+                font-size: 3em;
+                font-weight: 700;
+                line-height: 80px;
+                display: block;
+                margin-bottom: 10px;
+            }
+
+            .closing-line {
+                display: block;
+                text-align: right;
+                font-weight: 800;
+                margin-top: 40px;
+                font-size: 2em;
+                color: #6a0dad;
+                font-family: 'Dancing Script', 'Brush Script MT', cursive;
+            }
+
+        </style>
+    </head>
+
+    <body class="gradient-background flex justify-center items-center h-screen">
+        <div id="start-screen">
+            <h2>Em đã sẵn sàng để nhận bất ngờ chưa?</h2>
+            <button id="start-button">Click here</button>
+        </div>
+
+        <audio id="birthday-song" src="picture/song.mp3" loop></audio>
+
+        <div class="card">
+            <div class="balloon-wrapper balloon-wrapper-1">
+                <div class="balloon"></div>
+            </div>
+            <div class="balloon-wrapper balloon-wrapper-2">
+                <div class="balloon"></div>
+            </div>
+
+            <div class="banner"></div>
+
+            <div class="cloud1"><span>Happy Birthday</span></div>
+            <div class="cloud2"><span>Chúc mừng sinh nhật<br>bé yêu</span></div>
+
+            <div class="firewall-left"></div>
+            <div class="firewall-right"></div>
+
+            <div class="gift1"></div>
+            <div class="gift2"></div>
+            <div class="gift3"></div>
+            <div class="gift4"></div>
+            <div class="gift5"></div>
+            <div class="gift6"></div>
+
+            <div class="cake">
+                <div class="candle candle1"></div>
+                <div class="candle candle2"></div>
+            </div>
+
+            <div class="mail-icon"></div>
+        </div>
+
+        <div id="diaryModal" class="modal">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <div id="diary-text"></div>
+            </div>
+        </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const startScreen = document.getElementById('start-screen');
+                const startButton = document.getElementById('start-button');
+                const card = document.querySelector('.card');
+                const birthdaySong = document.getElementById('birthday-song');
+
+                startButton.addEventListener('click', () => {
+                    birthdaySong.play().catch(e => console.log("Audio play failed but proceeding:", e));
+
+                    startScreen.style.opacity = '0';
+                    startScreen.style.pointerEvents = 'none';
+
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.pointerEvents = 'auto';
+                        
+                        document.body.classList.add('start-animations');
+                        
+                        startJsAnimations();
+
+                    }, 500);
+                });
+            });
+
+            function startJsAnimations() {
+                function createFlyingHeart() {
+                    const heart = document.createElement("div");
+                    heart.className = "heart";
+                    heart.style.left = Math.random() * window.innerWidth + "px";
+                    heart.style.bottom = "-30px";
+                    heart.style.backgroundColor = randomColor();
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 6000);
+                }
+
+                setInterval(createFlyingHeart, 500);
+
+                function createHeartExplosion(x, y) {
+                    const numberOfHearts = 10;
+                    for (let i = 0; i < numberOfHearts; i++) {
+                        const heart = document.createElement("div");
+                        heart.className = "heart-burst";
+                        heart.style.left = x + "px";
+                        heart.style.top = y + "px";
+                        const angle = (Math.PI * 2 * i) / numberOfHearts;
+                        const distance = 80 + Math.random() * 40;
+                        heart.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
+                        heart.style.setProperty("--dy", `${Math.sin(angle) * distance}px`);
+                        heart.style.backgroundColor = randomColor();
+                        heart.style.setProperty("--size", Math.random() * 10 + 5 + "px");
+                        document.body.appendChild(heart);
+                        setTimeout(() => heart.remove(), 1500);
+                    }
+                }
+
+                setInterval(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    createHeartExplosion(x, y);
+                }, 1500);
+
+                function randomColor() {
+                    return "red";
+                }
+
+                function createFireworks(element) {
+                    const rect = element.getBoundingClientRect();
+                    const x = rect.left + rect.width / 2;
+                    const y = rect.top + rect.height / 2;
+
+                    const numberOfParticles = 30;
+                    const colors = ['#FFD700', '#FF69B4', '#00FFFF', '#ADFF2F', '#FFFFFF'];
+
+                    for (let i = 0; i < numberOfParticles; i++) {
+                        const particle = document.createElement("div");
+                        particle.className = "firework-particle";
+                        particle.style.left = x + "px";
+                        particle.style.top = y + "px";
+                        
+                        const color = colors[Math.floor(Math.random() * colors.length)];
+                        particle.style.background = color;
+                        particle.style.boxShadow = `0 0 7px ${color}, 0 0 10px ${color}`;
+
+                        const angle = Math.random() * Math.PI * 2;
+                        const distance = 80 + Math.random() * 50;
+                        particle.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
+                        particle.style.setProperty("--dy", `${Math.sin(angle) * distance}px`);
+                        
+                        document.body.appendChild(particle);
+
+                        setTimeout(() => particle.remove(), 1200);
+                    }
+                }
+
+                const firewallLeft = document.querySelector('.firewall-left');
+                const firewallRight = document.querySelector('.firewall-right');
+
+                const startFireworkShow = (element) => {
+                    createFireworks(element);
+                    setInterval(() => createFireworks(element), 2000);
+                };
+
+                firewallLeft.addEventListener('animationend', () => startFireworkShow(firewallLeft), { once: true });
+                firewallRight.addEventListener('animationend', () => startFireworkShow(firewallRight), { once: true });
+
+                const card = document.querySelector('.card');
+                const gift5 = document.querySelector('.gift5');
+                const gift6 = document.querySelector('.gift6');
+
+                function placeAtStart(el, percentX) {
+                    const cRect = card.getBoundingClientRect();
+                    el.style.left = `${cRect.width * percentX - el.offsetWidth / 2}px`;
+                    el.style.top = `${cRect.height}px`; 
+                    el.style.transform = 'translate(0, 0) rotate(0deg)';
+                }
+                
+                function toss(el, options = {}) {
+                    if (el._isTossing) return;
+                    el._isTossing = true;
+
+                    const angleRad = (options.angleDeg || 80) * Math.PI / 180;
+                    const velocity = options.velocity || 750;
+                    const gravity = options.gravity || 1500;
+                    const spinRate = options.spin || 360;
+                    const direction = options.direction === 'left' ? -1 : 1;
+
+                    const vx = velocity * Math.cos(angleRad) * direction;
+                    let vy = -velocity * Math.sin(angleRad);
+
+                    let startTime = null;
+
+                    function frame(timestamp) {
+                        if (!startTime) startTime = timestamp;
+                        const t = (timestamp - startTime) / 1000;
+
+                        const dx = vx * t;
+                        const dy = vy * t + 0.5 * gravity * t * t;
+
+                        el.style.transform = `translate(${dx}px, ${dy}px) rotate(${spinRate * t * direction}deg)`;
+                        
+                        if (dy > 0 && t > 0.1) {
+                            el.style.transform = 'translate(0, 0) rotate(0deg)';
+                            el.animate([
+                                { transform: 'translateY(0px) scaleY(1)'},
+                                { transform: 'translateY(-20px) scaleY(0.9)'},
+                                { transform: 'translateY(0px) scaleY(1)'}
+                            ], { duration: 350, easing: 'ease-out' });
+                            
+                            el._isTossing = false;
+                            return;
+                        }
+
+                        requestAnimationFrame(frame);
+                    }
+                    requestAnimationFrame(frame);
+                }
+
+                function initializePositions() {
+                    placeAtStart(gift5, 0.15);
+                    placeAtStart(gift6, 0.85);
+                }
+
+                function startJuggling() {
+                    toss(gift5, { 
+                        angleDeg: 60, 
+                        velocity: 900, 
+                        spin: 360, 
+                        direction: 'right' 
+                    });
+
+                    setTimeout(() => {
+                        toss(gift6, { 
+                            angleDeg: 60, 
+                            velocity: 900, 
+                            spin: -360,
+                            direction: 'left' 
+                        });
+                    }, 400);
+
+                    setTimeout(startJuggling, 1800);
+                }
+                
+                initializePositions();
+                window.addEventListener('resize', initializePositions);
+                
+                setTimeout(startJuggling, 6000); 
+
+                const modal = document.getElementById("diaryModal");
+                const mailIcon = document.querySelector(".mail-icon");
+                const closeButton = document.querySelector(".close-button");
+                const diaryTextContainer = document.getElementById("diary-text");
+
+                const messageParts = [
+                    "<span class='greeting-line'>Gửi em bé của anh!</span>\n\n",
+                    "Chúc mừng sinh nhật tuổi 18 của em, độ tuổi thanh xuân tươi đẹp nhất. Chúc em một ngày thật vui vẻ, hạnh phúc và ngập tràn những điều bất ngờ.\n\n",
+                    "Tuổi mới chúc em luôn xinh đẹp, mạnh khỏe, thành công trong những dự định sắp tới của em. Mong rằng mọi điều tốt đẹp nhất trong cuộc sống sẽ đến với em và nụ cười tươi đẹp ấy sẽ luôn nở trên đôi môi của em.\n\n",
+                    "Cảm ơn em đã đến bên anh và trở thành một phần quan trọng trong cuộc sống của anh, anh mong rằng chúng ta sẽ có thể bước bên nhau thật lâu em nhé.\n\n",
+                    "<span class='closing-line'>Yêu em nhiều! 💝</span>"
+                ];
+                let typeInterval;
+                
+                mailIcon.onclick = function() {
+                    modal.style.display = "block";
+                    
+                    diaryTextContainer.innerHTML = "";
+                    let charCounter = 0;
+                    const speed = 40;
+                    const fullMessageHtml = messageParts.join('');
+                    
+                    clearInterval(typeInterval);
+                    typeInterval = setInterval(() => {
+                        if (charCounter < fullMessageHtml.length) {
+                            let char = fullMessageHtml.charAt(charCounter);
+                            if (char === '<') {
+                                let closingTagIndex = fullMessageHtml.indexOf('>', charCounter);
+                                if (closingTagIndex !== -1) {
+                                    diaryTextContainer.innerHTML += fullMessageHtml.substring(charCounter, closingTagIndex + 1);
+                                    charCounter = closingTagIndex;
+                                }
+                            } else {
+                                diaryTextContainer.innerHTML += char;
+                            }
+                            charCounter++;
+                            diaryTextContainer.scrollTop = diaryTextContainer.scrollHeight;
+                        } else {
+                            clearInterval(typeInterval);
+                        }
+                    }, speed);
+                }
+
+                closeButton.onclick = function() {
+                    modal.style.display = "none";
+                    clearInterval(typeInterval);
+                    diaryTextContainer.innerHTML = "";
+                }
+
+                window.onclick = function(event) {
+                    if (event.target == modal) {
+                        modal.style.display = "none";
+                        clearInterval(typeInterval);
+                        diaryTextContainer.innerHTML = "";
+                    }
+                }
+            }
+        </script>
+    </body>
+</html>
